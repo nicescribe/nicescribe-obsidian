@@ -1,0 +1,10 @@
+{
+	"id": "nicescribe",
+	"name": "NiceScribe",
+	"version": "1.0.0",
+	"minAppVersion": "1.11.4",
+	"description": "Transcribe audio, video, or YouTube links and sync transcripts with timestamps, speaker labels, and AI summaries from NiceScribe into your vault.",
+	"author": "NiceScribe",
+	"authorUrl": "https://nicescribe.com",
+	"isDesktopOnly": false
+}

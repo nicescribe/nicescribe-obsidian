@@ -1,0 +1,61 @@
+.nicescribe-status {
+	font-size: var(--font-ui-small);
+	margin-top: 6px;
+}
+
+.nicescribe-status.is-success {
+	color: var(--text-success);
+}
+
+.nicescribe-status.is-error {
+	color: var(--text-error);
+}
+
+.nicescribe-status-warning {
+	color: var(--text-warning);
+}
+
+.nicescribe-search-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.nicescribe-search-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.nicescribe-search-title {
+	font-weight: var(--font-semibold);
+}
+
+.nicescribe-search-meta {
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+
+.nicescribe-search-snippet {
+	font-size: var(--font-ui-small);
+	color: var(--text-muted);
+	line-height: 1.4;
+}
+
+.nicescribe-search-timestamp {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	margin-right: 6px;
+	color: var(--text-accent);
+}
+
+.nicescribe-search-match {
+	color: var(--text-normal);
+	font-weight: var(--font-semibold);
+}
+
+.setting-item-description.mod-warning {
+	color: var(--text-error);
+}
