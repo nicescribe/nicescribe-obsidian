@@ -14,7 +14,7 @@ export const OAUTH_REDIRECT_PATH = '/oauth/obsidian/callback';
 export const OAUTH_RESOURCE_PATH = '/api/apps';
 export const OAUTH_ISSUER_PATH = '/api/auth';
 
-/** Matches server-side `LIMITS.officialApp` upload byte caps. */
+/** Maximum upload file sizes accepted by NiceScribe for official plugins. */
 export const MAX_AUDIO_UPLOAD_BYTES = 100 * 1024 * 1024;
 export const MAX_VIDEO_UPLOAD_BYTES = 500 * 1024 * 1024;
 

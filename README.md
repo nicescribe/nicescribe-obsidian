@@ -2,7 +2,7 @@
 
 Transcribe audio, video, or YouTube links and sync transcripts with timestamps, speaker labels, and saved AI summaries from [NiceScribe](https://nicescribe.com) into your Obsidian vault.
 
-Works on both desktop and mobile (`isDesktopOnly: false`, requires Obsidian `1.11.4` or newer) using OAuth 2.1 with PKCE and Obsidian's native `requestUrl` and `SecretStorage` APIs.
+Works on both desktop and mobile (`isDesktopOnly: false`, requires Obsidian `1.13.0` or newer) using OAuth 2.1 with PKCE and Obsidian's native `requestUrl` and `SecretStorage` APIs.
 
 ## Features
 

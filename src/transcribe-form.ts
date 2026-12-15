@@ -13,7 +13,7 @@ import {
 /** Longest vault file name shown in the File row before it is cut with `…`. */
 export const MAX_FILE_ROW_NAME_LENGTH = 40;
 
-/** User-facing copy for the Transcribe dialog (see obsidian-unified-transcribe-modal.md §3). */
+/** User-facing copy for the Transcribe dialog. */
 export const FORM_COPY = {
 	command: 'Transcribe link or file',
 	fileMenu: 'Transcribe with NiceScribe',

@@ -1,6 +1,6 @@
 {
 	"name": "nicescribe-obsidian",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Sync audio and video transcripts with timestamps and speaker labels from NiceScribe into your Obsidian vault.",
 	"main": "main.js",
 	"type": "module",

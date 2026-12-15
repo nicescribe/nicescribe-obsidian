@@ -1,7 +1,4 @@
-/**
- * Source languages NiceScribe can transcribe. Mirrors `TRANSCRIPTION_LANGUAGES` in the NiceScribe
- * monorepo (`packages/core/src/languages.ts`); keep both lists in sync.
- */
+/** Source languages supported by NiceScribe transcription. */
 export const TRANSCRIPTION_LANGUAGES = [
 	'af', 'am', 'ar', 'as', 'az', 'ba', 'be', 'bg', 'bn', 'bo', 'br', 'bs', 'ca', 'cs', 'cy', 'da', 'de', 'el', 'en', 'es',
 	'et', 'eu', 'fa', 'fi', 'fo', 'fr', 'gl', 'gu', 'ha', 'haw', 'he', 'hi', 'hr', 'ht', 'hu', 'hy', 'id', 'is', 'it', 'ja',

@@ -53,7 +53,7 @@ export function formatElapsed(ms: number): string {
 	return `${minutes}:${String(seconds).padStart(2, '0')}`;
 }
 
-/** User-facing copy (see obsidian-progress-feedback-design.md §5). */
+/** User-facing status and notification copy. */
 export const COPY = {
 	uploading: (name: string) => `NiceScribe: uploading “${name}”…`,
 	sendingLink: () => 'NiceScribe: sending link…',

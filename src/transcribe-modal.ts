@@ -6,7 +6,7 @@ import { NOTICE_MS, startFailureMessage } from './progress';
 import { FORM_COPY, TranscribeFormState, type TranscribeSubmission } from './transcribe-form';
 import { isMediaExtension } from './types';
 
-/** One dialog for YouTube links and vault files (see obsidian-unified-transcribe-modal.md). */
+/** Modal for submitting a YouTube link or vault media file for transcription. */
 export class NiceScribeTranscribeModal extends Modal {
 	private readonly plugin: NiceScribePlugin;
 	private readonly state: TranscribeFormState;

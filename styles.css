@@ -3,16 +3,17 @@
 	margin-top: 6px;
 }
 
-.nicescribe-status.is-success {
-	color: var(--text-success);
-}
-
-.nicescribe-status.is-error {
+.nicescribe-status.mod-warning {
 	color: var(--text-error);
 }
 
 .nicescribe-status-warning {
 	color: var(--text-warning);
+}
+
+.nicescribe-refresh-button.is-disabled {
+	opacity: 0.4;
+	pointer-events: none;
 }
 
 .nicescribe-search-item {

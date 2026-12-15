@@ -57,8 +57,12 @@ vi.mock('obsidian', () => {
 	}
 	class Plugin {
 		app: unknown;
+		private readonly cleanups: (() => void)[] = [];
 		constructor(app: unknown) {
 			this.app = app;
+		}
+		register(cb: () => void): void {
+			this.cleanups.push(cb);
 		}
 	}
 	class Base {
@@ -69,6 +73,7 @@ vi.mock('obsidian', () => {
 		open(): void {
 			openedModals.push(this);
 		}
+		update(): void {}
 	}
 	return {
 		addIcon: () => undefined,

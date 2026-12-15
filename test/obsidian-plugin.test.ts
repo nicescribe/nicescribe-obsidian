@@ -342,7 +342,7 @@ describe('note titles and names', () => {
 		expect(stripMediaExtension('Roadmap v1.2')).toBe('Roadmap v1.2');
 		expect(stripMediaExtension('report.pdf')).toBe('report.pdf');
 		expect(stripMediaExtension('.m4a')).toBe('.m4a');
-		expect(stripMediaExtension('全球最佳城市')).toBe('全球最佳城市');
+		expect(stripMediaExtension('季度产品复盘会议')).toBe('季度产品复盘会议');
 	});
 
 	it('numbers duplicate note names the way Obsidian does', () => {
@@ -893,9 +893,9 @@ describe('transcription progress feedback', () => {
 		const long = truncateName('Quarterly planning review with the whole team.m4a');
 		expect(Array.from(long)).toHaveLength(MAX_STATUS_NAME_LENGTH);
 		expect(long.endsWith('…')).toBe(true);
-		const cjk = truncateName('全球最佳城市居然在非洲？美女扎堆，处处是风景，吸引了几十万华人');
+		const cjk = truncateName('季度产品复盘会议纪要与下阶段路线图讨论记录全文归档示例标题内容');
 		expect(Array.from(cjk)).toHaveLength(MAX_STATUS_NAME_LENGTH);
-		expect(cjk).toBe('全球最佳城市居然在非洲？美女扎堆，处处是风景，吸引了几…');
+		expect(cjk).toBe('季度产品复盘会议纪要与下阶段路线图讨论记录全文归档示例…');
 	});
 
 	it('formats elapsed time as m:ss', () => {
