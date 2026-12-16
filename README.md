@@ -4,6 +4,8 @@ Transcribe audio, video, or YouTube links and sync transcripts with timestamps, 
 
 Works on both desktop and mobile (`isDesktopOnly: false`, requires Obsidian `1.13.0` or newer) using OAuth 2.1 with PKCE and Obsidian's native `requestUrl` and `SecretStorage` APIs.
 
+Available in [Obsidian Community Plugins](https://community.obsidian.md/plugins/nicescribe), published by [NiceScribe on Obsidian Community](https://community.obsidian.md/users/nicescribe).
+
 ## Features
 
 - **One-click OAuth 2.1 sign-in**: Connect your NiceScribe account directly from plugin settings—works on Free, Pro, and Max plans within your account's transcription quota.
