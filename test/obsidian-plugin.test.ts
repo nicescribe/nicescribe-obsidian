@@ -62,7 +62,9 @@ import {
 import {
 	DEFAULT_SETTINGS,
 	isMediaExtension,
+	isPublicHttpUrl,
 	isYouTubeVideoUrl,
+	MAX_LINK_URL_LENGTH,
 	MAX_AUDIO_UPLOAD_BYTES,
 	mimeTypeForExtension,
 	OAUTH_CLIENT_ID,
@@ -527,17 +529,27 @@ describe('note properties', () => {
 });
 
 describe('NiceScribeClient (requestUrl)', () => {
-	it('validates YouTube video links and rejects non-YouTube URLs locally before calling the API', async () => {
+	it('validates public http(s) links and rejects malformed, local, or overly long URLs before calling the API', async () => {
 		expect(isYouTubeVideoUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ')).toBe(true);
-		expect(isYouTubeVideoUrl('https://youtu.be/dQw4w9WgXcQ')).toBe(true);
-		expect(isYouTubeVideoUrl('https://youtube.com/shorts/dQw4w9WgXcQ')).toBe(true);
-		expect(isYouTubeVideoUrl('https://vimeo.com/123456789')).toBe(false);
-		expect(isYouTubeVideoUrl('https://example.com/podcast.mp3')).toBe(false);
+		expect(isPublicHttpUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ')).toBe(true);
+		expect(isPublicHttpUrl('https://drive.google.com/file/d/abc123/view')).toBe(true);
+		expect(isPublicHttpUrl('https://www.dropbox.com/scl/fi/abc/clip.mp3?dl=0')).toBe(true);
+		expect(isPublicHttpUrl('https://example.com/podcast.mp3')).toBe(true);
+		expect(isPublicHttpUrl('ftp://example.com/podcast.mp3')).toBe(false);
+		expect(isPublicHttpUrl('http://localhost:3000/audio.mp3')).toBe(false);
+		expect(isPublicHttpUrl('http://127.0.0.1/audio.mp3')).toBe(false);
+		expect(isPublicHttpUrl(`https://example.com/${'a'.repeat(MAX_LINK_URL_LENGTH)}`)).toBe(false);
+		expect(isMediaExtension('flv')).toBe(true);
+		expect(isMediaExtension('rm')).toBe(true);
+		expect(isMediaExtension('rmvb')).toBe(true);
 
 		const requester = vi.fn();
 		const client = new NiceScribeClient({ auth: staticAuth(), requester });
 		await expect(
-			client.createFileFromYouTubeUrl({ url: 'https://vimeo.com/123456789' }),
+			client.createFileFromUrl({ url: 'ftp://example.com/podcast.mp3' }),
+		).rejects.toMatchObject({ status: 400, code: 'unsupported_link' });
+		await expect(
+			client.createFileFromYouTubeUrl({ url: 'http://127.0.0.1/audio.mp3' }),
 		).rejects.toMatchObject({ status: 400, code: 'unsupported_link' });
 		expect(requester).not.toHaveBeenCalled();
 	});
@@ -943,7 +955,21 @@ describe('transcription progress feedback', () => {
 				'upload',
 				'meeting.m4a',
 			),
-		).toBe('NiceScribe: another transcription is still running. Free accounts transcribe one file at a time.');
+		).toBe('NiceScribe: your plan’s active transcription limit has been reached. Wait for one to finish and try again.');
+		expect(
+			startFailureMessage(
+				new NiceScribeApiError('Playlists are not supported', 422, 'unsupported_link'),
+				'link',
+				'',
+			),
+		).toBe('NiceScribe: Playlists are not supported.');
+		expect(
+			startFailureMessage(
+				new NiceScribeApiError('This link is private or unavailable', 422, 'link_unavailable'),
+				'link',
+				'',
+			),
+		).toBe('NiceScribe: This link is private or unavailable.');
 		expect(startFailureMessage(new NiceScribeApiError('raw', 401, 'reconnect_required'), 'link', '')).toBe(
 			'NiceScribe: your session expired. Reconnect in plugin settings.',
 		);

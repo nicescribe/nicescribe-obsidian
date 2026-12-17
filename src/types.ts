@@ -195,10 +195,13 @@ export const VIDEO_EXTENSIONS = new Set([
 	'webm',
 	'mkv',
 	'avi',
+	'flv',
 	'mpeg',
 	'mpg',
 	'wmv',
 	'3gp',
+	'rm',
+	'rmvb',
 ]);
 
 export const MIME_BY_EXTENSION: Record<string, string> = {
@@ -222,10 +225,13 @@ export const MIME_BY_EXTENSION: Record<string, string> = {
 	webm: 'video/webm',
 	mkv: 'video/x-matroska',
 	avi: 'video/x-msvideo',
+	flv: 'video/x-flv',
 	mpeg: 'video/mpeg',
 	mpg: 'video/mpeg',
 	wmv: 'video/x-ms-wmv',
 	'3gp': 'video/3gpp',
+	rm: 'application/vnd.rn-realmedia',
+	rmvb: 'application/vnd.rn-realmedia-vbr',
 };
 
 export function isMediaExtension(extension: string): boolean {
@@ -238,6 +244,46 @@ export function mediaKindForExtension(extension: string): 'audio' | 'video' {
 
 export function mimeTypeForExtension(extension: string): string {
 	return MIME_BY_EXTENSION[extension.trim().toLowerCase()] ?? 'application/octet-stream';
+}
+
+export const MAX_LINK_URL_LENGTH = 2048;
+
+/**
+ * Lightweight client check for a public http(s) URL (up to 2,048 characters).
+ * The NiceScribe server runs full link resolution and private-network safety checks.
+ */
+export function isPublicHttpUrl(raw: string): boolean {
+	const trimmed = raw.trim();
+	if (!trimmed || trimmed.length > MAX_LINK_URL_LENGTH) {
+		return false;
+	}
+	try {
+		const url = new URL(trimmed);
+		if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+			return false;
+		}
+		if (url.username || url.password) {
+			return false;
+		}
+		const host = url.hostname.toLowerCase();
+		if (
+			!host ||
+			!host.includes('.') ||
+			host === 'localhost' ||
+			host.endsWith('.localhost') ||
+			host.endsWith('.local') ||
+			host === '0.0.0.0' ||
+			host.startsWith('127.') ||
+			host.startsWith('10.') ||
+			host.startsWith('192.168.') ||
+			host.startsWith('169.254.')
+		) {
+			return false;
+		}
+		return true;
+	} catch {
+		return false;
+	}
 }
 
 const YOUTUBE_VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;

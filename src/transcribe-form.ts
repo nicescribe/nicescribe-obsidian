@@ -1,7 +1,7 @@
 import { rememberedLanguage, rememberedSpeakers } from './languages';
 import { truncateName } from './progress';
 import {
-	isYouTubeVideoUrl,
+	isPublicHttpUrl,
 	MAX_AUDIO_UPLOAD_BYTES,
 	MAX_VIDEO_UPLOAD_BYTES,
 	mediaKindForExtension,
@@ -22,12 +22,12 @@ export const FORM_COPY = {
 	sourceLink: 'Link',
 	sourceFile: 'File in vault',
 	linkName: 'Link',
-	linkDesc: 'YouTube link.',
+	linkDesc: 'YouTube, Google Drive, Dropbox, Facebook, X, or any public audio or video link.',
 	linkPlaceholder: 'https://youtube.com/watch?v=…',
-	linkInvalid: 'Enter a YouTube link.',
+	linkInvalid: 'Enter a public http or https link.',
 	titleName: 'Title',
 	titleDesc: 'Optional display name for the created transcript.',
-	titlePlaceholder: 'Leave blank to use the video title',
+	titlePlaceholder: 'Leave blank to use the source title',
 	fileName: 'File',
 	fileEmpty: 'Choose an audio or video file from this vault.',
 	fileChoose: 'Choose file',
@@ -96,7 +96,7 @@ export function linkRowState(url: string, touched: boolean): LinkRowState {
 	if (!trimmed) {
 		return { kind: 'empty', desc: FORM_COPY.linkDesc, warning: false };
 	}
-	if (isYouTubeVideoUrl(trimmed)) {
+	if (isPublicHttpUrl(trimmed)) {
 		return { kind: 'valid', desc: FORM_COPY.linkDesc, warning: false };
 	}
 	return touched

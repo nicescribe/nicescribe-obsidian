@@ -79,7 +79,7 @@ export class NiceScribeSettingTab extends PluginSettingTab {
 
 		const accountDesc: string | DocumentFragment =
 			authStatus === 'disconnected'
-				? 'Connect your NiceScribe account to sync transcripts, upload vault media, and transcribe YouTube links.'
+				? 'Connect your NiceScribe account to sync transcripts, upload vault media, and transcribe public links.'
 				: authStatus === 'connecting'
 					? 'Finish signing in to NiceScribe in your browser, then return to Obsidian.'
 					: authStatus === 'connected'

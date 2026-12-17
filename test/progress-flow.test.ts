@@ -369,7 +369,7 @@ describe('upload and transcription progress (plugin flow)', () => {
 		await h.plugin.transcribeVaultFile(vaultFile('meeting.m4a'));
 		expect(notices[0]?.hidden).toBe(true);
 		expect(notices[1]).toEqual({
-			message: 'NiceScribe: another transcription is still running. Free accounts transcribe one file at a time.',
+			message: 'NiceScribe: your plan’s active transcription limit has been reached. Wait for one to finish and try again.',
 			duration: 10_000,
 			hidden: false,
 		});

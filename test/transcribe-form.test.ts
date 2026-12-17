@@ -57,6 +57,9 @@ describe('Transcribe dialog state', () => {
 	it('applies the audio or video limit by extension', () => {
 		expect(uploadLimitBytes('m4a')).toBe(100 * MB);
 		expect(uploadLimitBytes('MP4')).toBe(500 * MB);
+		expect(uploadLimitBytes('flv')).toBe(500 * MB);
+		expect(uploadLimitBytes('rm')).toBe(500 * MB);
+		expect(uploadLimitBytes('rmvb')).toBe(500 * MB);
 		expect(isOverUploadLimit(file('a.m4a', 100 * MB))).toBe(false);
 		expect(isOverUploadLimit(file('a.m4a', 100 * MB + 1))).toBe(true);
 		expect(isOverUploadLimit(file('a.mp4', 200 * MB))).toBe(false);
@@ -86,19 +89,26 @@ describe('Transcribe dialog state', () => {
 		expect(long.desc).toBe(`${'x'.repeat(39)}… · 0.0 KB`);
 	});
 
-	it('validates the link and only flags it after the field loses focus', () => {
-		expect(linkRowState('', true)).toEqual({ kind: 'empty', desc: 'YouTube link.', warning: false });
-		expect(linkRowState('https://www.youtube.com/watch?v=dQw4w9WgXcQ', true).kind).toBe('valid');
-		expect(linkRowState('https://vimeo.com/1', false)).toEqual({
-			kind: 'invalid',
-			desc: 'YouTube link.',
+	it('validates public links and only flags invalid input after the field loses focus', () => {
+		expect(linkRowState('', true)).toEqual({
+			kind: 'empty',
+			desc: 'YouTube, Google Drive, Dropbox, Facebook, X, or any public audio or video link.',
 			warning: false,
 		});
-		expect(linkRowState('https://vimeo.com/1', true)).toEqual({
+		expect(linkRowState('https://www.youtube.com/watch?v=dQw4w9WgXcQ', true).kind).toBe('valid');
+		expect(linkRowState('https://www.dropbox.com/scl/fi/abc/clip.mp3?dl=0', true).kind).toBe('valid');
+		expect(linkRowState('https://example.com/podcast.mp3', true).kind).toBe('valid');
+		expect(linkRowState('not a link', false)).toEqual({
 			kind: 'invalid',
-			desc: 'Enter a YouTube link.',
+			desc: 'YouTube, Google Drive, Dropbox, Facebook, X, or any public audio or video link.',
+			warning: false,
+		});
+		expect(linkRowState('not a link', true)).toEqual({
+			kind: 'invalid',
+			desc: 'Enter a public http or https link.',
 			warning: true,
 		});
+		expect(linkRowState('http://127.0.0.1/internal.mp3', true).kind).toBe('invalid');
 	});
 
 	it('enables Transcribe only for a valid link or an allowed file', () => {

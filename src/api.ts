@@ -1,7 +1,7 @@
 import { requestUrl, type RequestUrlParam, type RequestUrlResponse } from 'obsidian';
 import { NiceScribeOAuthError } from './oauth';
 import {
-	isYouTubeVideoUrl,
+	isPublicHttpUrl,
 	MAX_AUDIO_UPLOAD_BYTES,
 	MAX_VIDEO_UPLOAD_BYTES,
 	mediaKindForExtension,
@@ -217,10 +217,10 @@ export class NiceScribeClient {
 				'too_long',
 			);
 		}
-		if (response.status === 400 && code === 'unsupported_link') {
+		if ((response.status === 400 || response.status === 422) && code === 'unsupported_link') {
 			throw new NiceScribeApiError(
-				'Only public YouTube links can be transcribed from Obsidian. Use nicescribe.com for other links.',
-				400,
+				message ?? 'This link is not supported. Use a public audio, video, or media page link.',
+				response.status,
 				'unsupported_link',
 			);
 		}
@@ -236,7 +236,7 @@ export class NiceScribeClient {
 		}
 		if (response.status === 409 && code === 'transcription_in_progress') {
 			throw new NiceScribeApiError(
-				'Another Obsidian transcription is already in progress. Wait for it to finish and try again.',
+				message ?? 'Your plan’s active transcription limit has been reached. Wait for one to finish and try again.',
 				409,
 				'transcription_in_progress',
 			);
@@ -426,16 +426,16 @@ export class NiceScribeClient {
 		return data.file;
 	}
 
-	async createFileFromYouTubeUrl(params: {
+	async createFileFromUrl(params: {
 		url: string;
 		name?: string;
 		folderId?: string | null;
 		options?: Partial<NiceScribeTranscriptionOptions>;
 	}): Promise<NiceScribeFile> {
 		const cleanUrl = params.url.trim();
-		if (!isYouTubeVideoUrl(cleanUrl)) {
+		if (!isPublicHttpUrl(cleanUrl)) {
 			throw new NiceScribeApiError(
-				'Enter a valid YouTube video link. For other links, transcribe directly on nicescribe.com.',
+				'Enter a public http or https link.',
 				400,
 				'unsupported_link',
 			);
@@ -461,6 +461,15 @@ export class NiceScribeClient {
 		});
 		const data = response.json as { file: NiceScribeFile };
 		return data.file;
+	}
+
+	async createFileFromYouTubeUrl(params: {
+		url: string;
+		name?: string;
+		folderId?: string | null;
+		options?: Partial<NiceScribeTranscriptionOptions>;
+	}): Promise<NiceScribeFile> {
+		return this.createFileFromUrl(params);
 	}
 
 	/**

@@ -70,7 +70,7 @@ export const COPY = {
 	failTranscribe: (name: string) =>
 		`NiceScribe: couldn’t transcribe “${name}”. Try again, or open it in NiceScribe for details.`,
 	tooLarge: (name: string) => `NiceScribe: “${name}” is too large. Audio can be up to 100 MB, video up to 500 MB.`,
-	busy: () => 'NiceScribe: another transcription is still running. Free accounts transcribe one file at a time.',
+	busy: () => 'NiceScribe: your plan’s active transcription limit has been reached. Wait for one to finish and try again.',
 	timeout: (name: string) =>
 		`NiceScribe: “${name}” is taking longer than usual. It will be imported the next time you sync.`,
 	reconnect: (name: string) => `NiceScribe: reconnect your account to finish importing “${name}”.`,
@@ -126,6 +126,9 @@ const ACTIONABLE_CODES = new Set([
 	'quota_exceeded',
 	'too_long',
 	'unsupported_link',
+	'link_unavailable',
+	'link_blocked',
+	'resolve_failed',
 	'rate_limited',
 	'app_disabled',
 	'app_create_disabled',
